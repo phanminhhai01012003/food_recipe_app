@@ -23,7 +23,8 @@ class _AIChatbotPageState extends State<AIChatbotPage> {
     token: dotenv.env['CHAT_GPT_API_KEY'],
     baseOption: HttpSetup(
       receiveTimeout: Duration(seconds: 5),
-      connectTimeout: Duration(seconds: 5)
+      connectTimeout: Duration(seconds: 5),
+      sendTimeout: Duration(seconds: 5)
     ),
     enableLog: true
   );
@@ -110,7 +111,7 @@ class _AIChatbotPageState extends State<AIChatbotPage> {
       };
     }).toList();
     final request = ChatCompleteText(
-      model: Gpt4VisionPreviewChatModel(), 
+      model: Gpt40631ChatModel(), 
       messages: _messHistory,
       maxToken: 200
     );
